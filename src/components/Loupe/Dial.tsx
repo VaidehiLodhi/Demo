@@ -285,7 +285,16 @@ export default function Dial({
                         fill="transparent"
                     />
                     <circle
-                        className="handle fill-stone-300"
+                        cx={center - 1}
+                        cy={padding - handleInset}
+                        r={handleVisualRadius + 6}
+                        fill="none"
+                        stroke="#f4f6ff"
+                        strokeWidth={4}
+                        opacity={1}
+                    />
+                    <circle
+                        className="handle fill-[#4567FE]"
                         cx={center - 1}
                         cy={padding - handleInset} // Position at the top, inset by circle radius
                         r={handleVisualRadius}

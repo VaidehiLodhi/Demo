@@ -88,7 +88,7 @@ export default function Preloader(): JSX.Element | null {
             <div className={`absolute bottom-6 right-8 transition-opacity duration-200 ease-in ${fadeIn ? "opacity-100" : "opacity-0"}`}>
                 <p className={cn(
                     `${goga.variable} font-semibold`,
-                    'text-sm text-[#000000] tracking-[-0.04em] tabular-nums'
+                    'text-[32px] text-[#000000] tracking-[-0.04em] tabular-nums'
                 )}>
                     {percentage}%
                 </p>

@@ -42,10 +42,11 @@ export default function Page() {
   }, {scope: wrapperRef})
 
   return (
-    <>
+    <div className="flex flex-col items-center justify-center">
     <div style={{
       width: '100vw',
       height: '100vh',
+      overflowX: 'hidden',
       backgroundColor: '#FFFFFF',
     }}>
       <>
@@ -127,6 +128,6 @@ export default function Page() {
         <LoupeParent/>
       </div>
 
-    </>
+    </div>
   )
 }
