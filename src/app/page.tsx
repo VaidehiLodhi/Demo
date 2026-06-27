@@ -1,65 +1,132 @@
-import Image from "next/image";
+'use client';
 
-export default function Home() {
+import TestLoupePage from "@/components/Loupe/TestLoupe";
+import { cn } from "@/utils";
+import { LotterySlot } from "@/components/TextAnimations/LotterySlot";
+import { Logo } from "@/components/TextAnimations/Logo";
+import { NavBar } from "@/components/TextAnimations/NavBar";
+import { useCursor } from "@/components/Global/CursorContext";
+import { useRef, useState } from "react";
+import Image from "next/image";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import LoupeParent from "@/components/Home/LoupeParent";
+import { goga } from "./layout";
+import { MeshGradientBackground } from "@/components/Terrain/Topoplane";
+import { TrailContainer } from "@/components/Home/TrailContainer";
+import { BaselineReveal } from "@/components/Global/Baseline";
+import { Copy } from "@/components/Global/Mask";
+import { Footer } from "@/components/Home/Footer";
+
+gsap.registerPlugin(ScrollTrigger);
+
+export default function Page() {
+
+  const cardRef = useRef<HTMLDivElement>(null);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    gsap.to(cardRef.current, {
+      margin: 0,
+      borderRadius: 0,
+      ease: "none",
+      scrollTrigger: {
+        trigger: wrapperRef.current,
+        start: "top top",
+        end: "+=400",
+        scrub: true,
+        pin: true,
+      },
+    });
+  }, {scope: wrapperRef})
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <>
+    <div style={{
+      width: '100vw',
+      height: '100vh',
+      backgroundColor: '#FFFFFF',
+    }}>
+      <>
+      <div 
+      style={{mixBlendMode: "difference"}} 
+      className="fixed top-0 left-0 z-50 ml-10 mt-10">
+        <Logo/>
+      </div>
+      <div className="fixed top-0 left-0 mx-10 mt-10 w-full flex items-center justify-center z-50">
+        <NavBar/>
+      </div>
+      <div 
+      style={{mixBlendMode: "difference"}} 
+      className="fixed top-0 right-0 z-50 mr-10 mt-10">
+        <button
+          className={cn(
+                          `${goga.variable} font-semibold`,
+                          'text-[20px] text-[#000000] cursor-pointer tracking-[-0.08em] bg-white p-2 rounded-[25px]'
+                      )}
+        >
+          Try Demo
+        </button>
+      </div>
+      <div
+        className="absolute inset-0 m-[20px] rounded-[20px] flex flex-col items-center justify-center"
+      >
+        <TrailContainer/>
+        <MeshGradientBackground/>
+        <LotterySlot/>
+      </div>
+      </>
     </div>
-  );
+
+    <div
+  style={{
+    width: "100vw",
+    height: "100vh",
+    backgroundColor: "#FFFFFF",
+    display: "flex",
+    alignItems: "center",
+    justifyContent: "center",
+  }}
+>
+  <BaselineReveal>
+    <p className={cn(
+      `${goga.variable} font-semibold`,
+      'text-[50px] text-[#000000] leading-[60px] tracking-[-0.08em] pointer-none'
+    )}>
+      From data chaos to contextual clarity, <br/>
+      The Palaver Stack is a fully integrated modular tech stack <br/>
+      built with utmost security, performance, and accessibility. <br/>
+      That helps you{" "}
+      <span
+        style={{
+          filter: "blur(2px)",
+          transition: "filter 0.3s ease",
+          cursor: "default",
+        }}
+        onMouseEnter={e => (e.currentTarget.style.filter = "blur(0px)")}
+        onMouseLeave={e => (e.currentTarget.style.filter = "blur(2px)")}
+      >
+        zoom
+      </span>
+      {" "}into your data. <br/>
+    </p>
+  </BaselineReveal>
+</div>
+     {/* Placeholder next section */}
+      <div
+        style={{
+          width: "100vw",
+          height: "100vh",
+          backgroundColor: "#FFFFFF",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <LoupeParent/>
+      </div>
+
+    </>
+  )
 }
